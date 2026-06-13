@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dimitris Gkrezios — computer & electrical engineering student & developer. A portfolio that works like a code editor. Press Cmd+K." />
+  <meta name="theme-color" content="#1e1e1e" />
+  <title>README.md — Dimitris Gkrezios</title>
+
+  <!-- psst. you're reading the source of a site that pretends to be an editor. very meta. -->
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e1e1e'/><text x='50' y='68' font-size='44' text-anchor='middle' fill='%234ec9b0' font-family='monospace'>&lt;/&gt;</text></svg>" />
+</head>
+<body data-theme="dark">
+
+  <div class="app">
+
+    <!-- ============ TITLE BAR ============ -->
+    <header class="titlebar">
+      <div class="lights" aria-hidden="false">
+        <button class="light light--red" id="lightClose" aria-label="Close window (it won't)"></button>
+        <span class="light light--yellow" title="minimize (decorative)"></span>
+        <span class="light light--green" title="maximize (you're already here)"></span>
+      </div>
+
+      <nav class="menus" aria-label="Editor menus">
+        <button class="menu-item" data-pfilter="">File</button>
+        <button class="menu-item" data-pfilter="view">View</button>
+        <button class="menu-item" data-pfilter="go">Go</button>
+        <button class="menu-item" data-pfilter="run">Run</button>
+        <button class="menu-item" data-pfilter="theme">Themes</button>
+        <button class="menu-item" data-pfilter="help">Help</button>
+      </nav>
+
+      <div class="win-title" id="winTitle">README.md — dimitris_gkrezios — portfolio</div>
+
+      <button class="palette-hint" id="paletteHint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15" y1="15" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>dimitris_gkrezios</span>
+        <kbd><span class="kbd-mod">⌘</span>K</kbd>
+      </button>
+
+      <a class="classic-link" href="classic/index.html" title="Not into code editors? View this portfolio as a regular website">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.7 2.6 4.1 5.6 4.1 9s-1.4 6.4-4.1 9c-2.7-2.6-4.1-5.6-4.1-9s1.4-6.4 4.1-9z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>classic site</span>
+      </a>
+
+      <div class="titlebar-mobile">
+        <button class="icon-btn" id="drawerBtn" aria-label="Open file explorer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn" id="mobileSearchBtn" aria-label="Open command palette">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15" y1="15" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workbench">
+
+      <!-- ============ ACTIVITY BAR ============ -->
+      <nav class="activitybar" aria-label="Activity bar">
+        <button class="act is-active" id="actExplorer" aria-label="Toggle explorer" title="Explorer (⌘B)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H7a2 2 0 0 0-2 2v12" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9" y="7" width="10" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+        <button class="act" id="actSearch" aria-label="Search — opens command palette" title="Search (⌘K)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="15.3" y1="15.3" x2="21" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button class="act" id="actGit" aria-label="Source control" title="Source Control">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="5.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="18.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="7.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 7.7v8.6M17.5 9.7c0 4.5-8 3.3-10 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+        <button class="act" id="actExt" aria-label="Extensions" title="Extensions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14.5" y="14.5" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(45 17 17)"/></svg>
+        </button>
+        <div class="act-spacer"></div>
+        <button class="act" id="actGear" aria-label="Settings — change color theme" title="Color Theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </nav>
+
+      <!-- ============ SIDEBAR / EXPLORER ============ -->
+      <aside class="sidebar" id="sidebar" aria-label="File explorer">
+        <div class="side-head">Explorer</div>
+        <div class="tree-root">
+          <button class="tree-title" id="treeTitle" aria-expanded="true">
+            <span class="chev"></span> portfolio
+          </button>
+          <ul class="tree" role="tree" id="tree">
+            <li role="none"><button role="treeitem" class="ti" data-open="README.md"><span class="fic fic-md">M↓</span>README.md</button></li>
+            <li role="none"><button role="treeitem" class="ti" data-open="projects.md"><span class="fic fic-md">M↓</span>projects.md</button></li>
+            <li role="none"><button role="treeitem" class="ti" data-open="skills.json"><span class="fic fic-json">{}</span>skills.json</button></li>
+            <li role="none"><button role="treeitem" class="ti" data-open="education.md"><span class="fic fic-md">M↓</span>education.md</button></li>
+            <li role="none"><button role="treeitem" class="ti" data-open="contact.sh"><span class="fic fic-sh">$_</span>contact.sh</button></li>
+            <li role="none" class="folder">
+              <button role="treeitem" class="ti ti-folder" data-folder aria-expanded="true"><span class="chev"></span>assets</button>
+              <ul role="group">
+                <li role="none"><a role="treeitem" class="ti" href="assets/resume.pdf" download><span class="fic fic-pdf">⤓</span>resume.pdf</a></li>
+              </ul>
+            </li>
+            <li role="none"><button role="treeitem" class="ti ti-dim" data-open=".env"><span class="fic fic-env">⚙</span>.env</button></li>
+          </ul>
+        </div>
+        <div class="side-foot">
+          <span class="side-foot-dot"></span> open to internships — <a href="mailto:dgkrezios@gmail.com">say hi</a>
+          <a class="side-foot-classic" href="classic/index.html">not a code person? → classic site</a>
+        </div>
+      </aside>
+      <div class="scrim" id="scrim" hidden></div>
+
+      <!-- ============ EDITOR ============ -->
+      <div class="editor">
+        <div class="tabbar">
+          <div class="tabs" id="tabs" role="tablist" aria-label="Open files"></div>
+          <div class="editor-actions">
+            <button class="ea-btn" id="btnView" hidden aria-pressed="false" title="Toggle source / preview (⌘⇧V)">view source</button>
+            <button class="ea-btn ea-run" id="btnRun" hidden title="Run this file">▶ run</button>
+            <button class="ea-btn" id="btnMore" aria-label="More actions" title="All commands (⌘K)">···</button>
+          </div>
+        </div>
+        <div class="crumbs" id="crumbs" aria-hidden="true">portfolio <span class="crumb-sep">›</span> README.md</div>
+
+        <div class="editor-body" id="editorBody">
+
+          <!-- ════════════════ README.md ════════════════ -->
+          <section class="file" id="f-readme" data-file="README.md" data-lang="Markdown" data-kind="md" aria-label="README.md">
+
+            <div class="prv">
+              <div class="md">
+                <div class="badges" aria-hidden="true">
+                  <span class="badge"><span class="badge-k">status</span><span class="badge-v badge-green">open to internships</span></span>
+                  <span class="badge"><span class="badge-k">focus</span><span class="badge-v badge-blue">full-stack</span></span>
+                  <span class="badge"><span class="badge-k">coffee</span><span class="badge-v badge-orange">critical</span></span>
+                  <span class="badge"><span class="badge-k">deps</span><span class="badge-v badge-blue">0</span></span>
+                </div>
+
+                <div class="hero-grid">
+                  <div>
+                    <h1>Dimitris Gkrezios</h1>
+                    <p class="md-sub">Computer &amp; electrical engineering student — I build things that work.</p>
+                    <p>
+                      Hi! I'm Dimitris, a computer &amp; electrical engineering student at the
+                      International Hellenic University. I got into software through plain
+                      curiosity about how things work — and that turned into a habit of building.
+                    </p>
+                    <p>
+                      Most of my spare time goes into side projects: REST backends in Node, a
+                      full-stack food-delivery app, and the occasional tool I wished existed —
+                      like an offline search add-in for Excel. I care about clean code and
+                      actually finishing things. <em>(This site is one of them. Click around.)</em>
+                    </p>
+                  </div>
+                  <!-- TODO: replace with your real photo, e.g. assets/me.jpg -->
+                  <figure class="avatar">
+                    <img src="https://placehold.co/360x360/1e1e1e/4ec9b0?text=your_photo.jpg" alt="Portrait of Dimitris Gkrezios" width="360" height="360" loading="lazy" />
+                    <figcaption>me.jpg</figcaption>
+                  </figure>
+                </div>
+
+                <h2>Recently working with</h2>
+                <p class="chips">
+                  <code>JavaScript</code><code>TypeScript</code><code>Node.js</code>
+                  <code>Express</code><code>MongoDB</code><code>Python</code>
+                </p>
+
+                <div class="cta-row">
+                  <button class="btn btn--primary" data-open="projects.md">open projects.md →</button>
+                  <button class="btn" data-open="contact.sh">get in touch</button>
+                  <a class="btn" href="assets/resume.pdf" download>⤓ resume.pdf</a>
+                </div>
+
+                <p class="md-links">
+                  <a href="https://github.com/DGc0des" target="_blank" rel="noopener">GitHub</a> ·
+                  <a href="https://www.linkedin.com/in/dimitris-gkrezios-16077030a/" target="_blank" rel="noopener">LinkedIn</a> ·
+                  <a href="mailto:dgkrezios@gmail.com">dgkrezios@gmail.com</a>
+                </p>
+
+                <p class="md-foot">
+                  <strong>Tip:</strong> this site works like an editor. Press
+                  <kbd><span class="kbd-mod">⌘</span>K</kbd> for the command palette, browse the
+                  file tree, or just keep clicking tabs. There may or may not be an easter egg in <em>.env</em>.
+                </p>
+              </div>
+            </div>
+
+            <div class="src">
+              <div class="code code-md">
+                <div class="ln"><span class="lc"><span class="h"># Dimitris Gkrezios</span></span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc"><span class="c">&gt; Computer &amp; electrical engineering student — I build things that work.</span></span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc"><span class="b">**status:**</span> <span class="cd">`open to internships`</span> · <span class="b">**focus:**</span> <span class="cd">`full-stack`</span> · <span class="b">**deps:**</span> <span class="cd">`0`</span></span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc">Hi! I'm Dimitris, a computer &amp; electrical engineering student at</span></div>
+                <div class="ln"><span class="lc">the International Hellenic University. I got into software through</span></div>
+                <div class="ln"><span class="lc">plain curiosity about how things work — and that turned into a</span></div>
+                <div class="ln"><span class="lc">habit of building.</span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc">Most of my spare time goes into side projects: REST backends in</span></div>
+                <div class="ln"><span class="lc">Node, a full-stack food-delivery app, and the occasional tool I</span></div>
+                <div class="ln"><span class="lc">wished existed — like an offline search add-in for Excel.</span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc"><span class="h">## Recently working with</span></span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc">- JavaScript · TypeScript · Node.js</span></div>
+                <div class="ln"><span class="lc">- Express · MongoDB · Python</span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc"><span class="h">## Links</span></span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc">- [<span class="v">GitHub</span>](<a class="lk" href="https://github.com/DGc0des" target="_blank" rel="noopener">https://github.com/DGc0des</a>)</span></div>
+                <div class="ln"><span class="lc">- [<span class="v">LinkedIn</span>](<a class="lk" href="https://www.linkedin.com/in/dimitris-gkrezios-16077030a/" target="_blank" rel="noopener">linkedin.com/in/dimitris-gkrezios</a>)</span></div>
+                <div class="ln"><span class="lc">- [<span class="v">Email</span>](<a class="lk" href="mailto:dgkrezios@gmail.com">mailto:dgkrezios@gmail.com</a>)</span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc"><span class="m">&lt;!-- tip: press ⌘K — this whole site is an editor --&gt;</span></span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ════════════════ projects.md ════════════════ -->
+          <section class="file" id="f-proj" data-file="projects.md" data-lang="Markdown" data-kind="md" aria-label="projects.md">
+
+            <div class="prv">
+              <div class="md">
+                <h1>Things I've built</h1>
+                <p class="md-sub">Real projects from my GitHub. Each one taught me something I still use.</p>
+
+                <div class="cards">
+                  <article class="card">
+                    <header class="card-head">
+                      <span class="fic fic-ts">JS</span>
+                      <h3>Advanced Excel Search</h3>
+                      <a class="card-link" href="https://github.com/DGc0des/Advanced_Excel_Search" target="_blank" rel="noopener" aria-label="Advanced Excel Search repository">↗</a>
+                    </header>
+                    <p>
+                      An offline Excel add-in for power-search across a sheet — combine
+                      conditions with AND/OR/NOT and nested groups; match on value, format,
+                      type, regex or ranges. Streams through 100k+ rows without freezing, and
+                      runs fully air-gapped, so the data never leaves the machine.
+                    </p>
+                    <footer class="card-tech"><code>JavaScript</code><code>Office.js</code><code>Node.js</code></footer>
+                  </article>
+
+                  <article class="card">
+                    <header class="card-head">
+                      <span class="fic fic-json">{}</span>
+                      <h3>getAticket</h3>
+                      <a class="card-link" href="https://github.com/DGc0des/getAticket" target="_blank" rel="noopener" aria-label="getAticket repository">↗</a>
+                    </header>
+                    <p>
+                      A REST backend for an event-ticketing app — create, browse and buy
+                      tickets. Node.js and MongoDB with real data models and routes. Built
+                      as my backend certification project.
+                    </p>
+                    <footer class="card-tech"><code>Node.js</code><code>Express</code><code>MongoDB</code></footer>
+                  </article>
+
+                  <article class="card">
+                    <header class="card-head">
+                      <span class="fic fic-sh">$_</span>
+                      <h3>Freshy</h3>
+                      <a class="card-link" href="https://github.com/DGc0des/Freshy_BackEnd" target="_blank" rel="noopener" aria-label="Freshy backend repository">↗</a>
+                    </header>
+                    <p>
+                      A healthy food-delivery concept with a twist: order a meal and get the
+                      ingredients to cook it yourself — zero waste, plus weekly meal-prep.
+                      Full-stack side project (Node backend + a TypeScript frontend). Still
+                      a work in progress.
+                    </p>
+                    <footer class="card-tech"><code>Node.js</code><code>JavaScript</code><code>TypeScript</code></footer>
+                  </article>
+
+                  <article class="card">
+                    <header class="card-head">
+                      <span class="fic fic-md">€</span>
+                      <h3>Cash Register Reconciliation</h3>
+                      <a class="card-link" href="https://github.com/DGc0des/TameioJoin" target="_blank" rel="noopener" aria-label="TameioJoin repository">↗</a>
+                    </header>
+                    <p>
+                      A web app I built for Join Juice Bars, where I work as a shift
+                      manager. It streamlines the end-of-day cash-register close-out —
+                      guiding staff through each step and automating the money-counting
+                      math to cut time and errors. In active daily use by the whole team.
+                    </p>
+                    <footer class="card-tech"><code>JavaScript</code><code>HTML</code><code>CSS</code></footer>
+                  </article>
+
+                  <article class="card card--ghost">
+                    <header class="card-head">
+                      <span class="fic fic-md">M↓</span>
+                      <h3>…and more on GitHub</h3>
+                      <a class="card-link" href="https://github.com/DGc0des" target="_blank" rel="noopener" aria-label="GitHub profile">↗</a>
+                    </header>
+                    <p>
+                      A TypeScript quiz app, a Java calculator from when I was learning
+                      JFrame, my first-ever PHP page, and more data-merge utilities —
+                      experiments and things I built to learn.
+                    </p>
+                    <footer class="card-tech"><code>github.com/DGc0des</code></footer>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="src">
+              <div class="code code-md">
+                <div class="ln"><span class="lc"><span class="h"># Things I've built</span></span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc"><span class="h">## Advanced Excel Search</span> <span class="cd">`JavaScript · Office.js · Node.js`</span></span></div>
+                <div class="ln"><span class="lc">Offline Excel add-in — AND/OR/NOT search with nested groups,</span></div>
+                <div class="ln"><span class="lc">streams 100k+ rows, fully air-gapped. Data never leaves the box.</span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc"><span class="h">## getAticket</span> <span class="cd">`Node.js · Express · MongoDB`</span></span></div>
+                <div class="ln"><span class="lc">REST backend for an event-ticketing app. Built as my backend</span></div>
+                <div class="ln"><span class="lc">certification project.</span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc"><span class="h">## Freshy</span> <span class="cd">`Node.js · JavaScript · TypeScript`</span></span></div>
+                <div class="ln"><span class="lc">Healthy food delivery — order a meal, get the ingredients to cook</span></div>
+                <div class="ln"><span class="lc">it yourself. Zero waste. Full-stack, work in progress.</span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc"><span class="h">## Cash Register Reconciliation</span> <span class="cd">`JavaScript · HTML · CSS`</span></span></div>
+                <div class="ln"><span class="lc">A web app for Join Juice Bars (where I'm a shift manager) — guides</span></div>
+                <div class="ln"><span class="lc">staff through the end-of-day till close-out and automates the</span></div>
+                <div class="ln"><span class="lc">money-counting. In active daily use by the team.</span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc">More → [<span class="v">github.com/DGc0des</span>](<a class="lk" href="https://github.com/DGc0des" target="_blank" rel="noopener">https://github.com/DGc0des</a>)</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ════════════════ skills.json ════════════════ -->
+          <section class="file" id="f-skills" data-file="skills.json" data-lang="JSON" data-kind="code" aria-label="skills.json">
+            <div class="code code-json">
+              <div class="ln"><span class="lc">{</span></div>
+              <div class="ln"><span class="lc">  <span class="m">// the stack I reach for first — and have shipped real things with</span></span></div>
+              <div class="ln"><span class="lc">  <span class="v">"core"</span>: [<span class="s">"JavaScript (ES6+)"</span>, <span class="s">"Node.js"</span>, <span class="s">"Express"</span>, <span class="s">"MongoDB"</span>],</span></div>
+              <div class="ln"><span class="lc"></span></div>
+              <div class="ln"><span class="lc">  <span class="m">// comfortable, used across projects</span></span></div>
+              <div class="ln"><span class="lc">  <span class="v">"also_code_in"</span>: [<span class="s">"TypeScript"</span>, <span class="s">"Python"</span>, <span class="s">"HTML5 &amp; CSS3"</span>],</span></div>
+              <div class="ln"><span class="lc"></span></div>
+              <div class="ln"><span class="lc">  <span class="m">// have built with, still sharpening</span></span></div>
+              <div class="ln"><span class="lc">  <span class="v">"familiar_with"</span>: [<span class="s">"Java"</span>, <span class="s">"PHP"</span>, <span class="s">"Office.js add-ins"</span>],</span></div>
+              <div class="ln"><span class="lc"></span></div>
+              <div class="ln"><span class="lc">  <span class="m">// how the work gets done</span></span></div>
+              <div class="ln"><span class="lc">  <span class="v">"tools"</span>: [<span class="s">"Git &amp; GitHub"</span>, <span class="s">"npm"</span>, <span class="s">"Postman"</span>, <span class="s">"REST API design"</span>],</span></div>
+              <div class="ln"><span class="lc"></span></div>
+              <div class="ln"><span class="lc">  <span class="m">// honestly still leveling up</span></span></div>
+              <div class="ln"><span class="lc">  <span class="v">"currently_learning"</span>: [</span></div>
+              <div class="ln"><span class="lc">    <span class="s">"React"</span>, <span class="s">"SQL / relational DBs"</span>,</span></div>
+              <div class="ln"><span class="lc">    <span class="s">"automated testing"</span>, <span class="s">"system design"</span></span></div>
+              <div class="ln"><span class="lc">  ],</span></div>
+              <div class="ln"><span class="lc"></span></div>
+              <div class="ln"><span class="lc">  <span class="v">"philosophy"</span>: <span class="s">"ship it, then make it better"</span>,</span></div>
+              <div class="ln"><span class="lc">  <span class="v">"dependencies"</span>: <span class="n">0</span>,  <span class="m">// this whole site included</span></span></div>
+              <div class="ln"><span class="lc">  <span class="v">"strict_mode"</span>: <span class="n">true</span></span></div>
+              <div class="ln"><span class="lc">}</span></div>
+            </div>
+          </section>
+
+          <!-- ════════════════ education.md ════════════════ -->
+          <!-- exact dates / expected graduation still a placeholder — fill in if you want them shown -->
+          <section class="file" id="f-edu" data-file="education.md" data-lang="Markdown" data-kind="md" aria-label="education.md">
+
+            <div class="prv">
+              <div class="md">
+                <h1>Education</h1>
+                <div class="edu-card">
+                  <h3>Computer &amp; Electrical Engineering</h3>
+                  <p class="edu-meta">International Hellenic University (IHU) · undergraduate, in progress</p>
+                  <ul class="edu-points">
+                    <li>Studying across computer science and electrical engineering — software, systems, and the hardware underneath.</li>
+                    <li>Building real projects alongside coursework to put what I learn into practice.</li>
+                  </ul>
+                </div>
+                <h2>Relevant areas</h2>
+                <p class="chips">
+                  <code>Data Structures</code><code>Algorithms</code><code>Databases</code>
+                  <code>Operating Systems</code><code>Computer Networks</code><code>Electronics</code>
+                </p>
+              </div>
+            </div>
+
+            <div class="src">
+              <div class="code code-md">
+                <div class="ln"><span class="lc"><span class="h"># Education</span></span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc"><span class="h">## Computer &amp; Electrical Engineering</span></span></div>
+                <div class="ln"><span class="lc"><span class="b">**International Hellenic University (IHU)**</span> · undergraduate, in progress</span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc">- Studying software, systems, and the hardware underneath</span></div>
+                <div class="ln"><span class="lc">- Building real projects alongside coursework</span></div>
+                <div class="ln"><span class="lc"></span></div>
+                <div class="ln"><span class="lc"><span class="h">## Relevant areas</span></span></div>
+                <div class="ln"><span class="lc">Data Structures · Algorithms · Databases · Operating Systems ·</span></div>
+                <div class="ln"><span class="lc">Computer Networks · Electronics</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ════════════════ contact.sh ════════════════ -->
+          <section class="file" id="f-contact" data-file="contact.sh" data-lang="Shell Script" data-kind="sh" aria-label="contact.sh">
+            <div class="code code-sh">
+              <div class="ln"><span class="lc"><span class="m">#!/usr/bin/env bash</span></span></div>
+              <div class="ln"><span class="lc"><span class="m">#</span></span></div>
+              <div class="ln"><span class="lc"><span class="m"># contact.sh — get in touch. I read everything.</span></span></div>
+              <div class="ln"><span class="lc"><span class="m"># usage: press the ▶ run button (top right). yes, really.</span></span></div>
+              <div class="ln"><span class="lc"></span></div>
+              <div class="ln"><span class="lc"><span class="v">EMAIL</span>=<span class="s">"<a class="lk" href="mailto:dgkrezios@gmail.com">dgkrezios@gmail.com</a>"</span></span></div>
+              <div class="ln"><span class="lc"><span class="v">GITHUB</span>=<span class="s">"<a class="lk" href="https://github.com/DGc0des" target="_blank" rel="noopener">https://github.com/DGc0des</a>"</span></span></div>
+              <div class="ln"><span class="lc"><span class="v">LINKEDIN</span>=<span class="s">"<a class="lk" href="https://www.linkedin.com/in/dimitris-gkrezios-16077030a/" target="_blank" rel="noopener">https://linkedin.com/in/dimitris-gkrezios</a>"</span></span></div>
+              <div class="ln"><span class="lc"></span></div>
+              <div class="ln"><span class="lc"><span class="f">echo</span> <span class="s">"Currently looking for internships and junior roles."</span></span></div>
+              <div class="ln"><span class="lc"><span class="f">echo</span> <span class="s">"Got a project in mind, or just want to say hi?"</span></span></div>
+              <div class="ln"><span class="lc"><span class="f">echo</span> <span class="s">"My inbox is always open."</span></span></div>
+              <div class="ln"><span class="lc"></span></div>
+              <div class="ln"><span class="lc"><span class="f">open</span> <span class="s">"mailto:<span class="k">${EMAIL}</span>?subject=Hello%20Dimitris"</span>  <span class="m"># ← the ▶ run button actually does this</span></span></div>
+            </div>
+            <div class="run-hint">
+              <button class="btn btn--primary" id="runHintBtn">▶ run contact.sh</button>
+              <span>…or email <a href="mailto:dgkrezios@gmail.com">dgkrezios@gmail.com</a> like a normal person.</span>
+            </div>
+          </section>
+
+          <!-- ════════════════ .env (easter egg) ════════════════ -->
+          <section class="file" id="f-env" data-file=".env" data-lang="Properties" data-kind="code" data-nozen aria-label=".env">
+            <div class="code code-env">
+              <div class="ln"><span class="lc"><span class="m"># .env — definitely should not be public. oh well.</span></span></div>
+              <div class="ln"><span class="lc"></span></div>
+              <div class="ln"><span class="lc"><span class="v">HIRE_DIMITRIS</span>=<span class="n">true</span></span></div>
+              <div class="ln"><span class="lc"><span class="v">COFFEE_LEVEL</span>=<span class="n">0.93</span></span></div>
+              <div class="ln"><span class="lc"><span class="v">PRODUCTIVITY_MULTIPLIER</span>=<span class="n">10x</span>  <span class="m"># citation needed</span></span></div>
+              <div class="ln"><span class="lc"><span class="v">SECRET_API_KEY</span>=<span class="s">****************</span>  <span class="m"># nice try</span></span></div>
+              <div class="ln"><span class="lc"><span class="v">MEANING_OF_LIFE</span>=<span class="n">42</span></span></div>
+              <div class="ln"><span class="lc"><span class="v">CURIOSITY_REWARDED</span>=<span class="n">true</span>  <span class="m"># you opened the .env — we'd get along</span></span></div>
+            </div>
+          </section>
+
+          <!-- ════════════════ keybindings.json (virtual — via palette) ════════════════ -->
+          <section class="file" id="f-keys" data-file="keybindings.json" data-lang="JSON" data-kind="code" data-nozen aria-label="keybindings.json">
+            <div class="code code-json">
+              <div class="ln"><span class="lc"><span class="m">// keybindings.json — how to drive this site</span></span></div>
+              <div class="ln"><span class="lc"><span class="m">// on Windows / Linux, read "cmd" as "ctrl"</span></span></div>
+              <div class="ln"><span class="lc">[</span></div>
+              <div class="ln"><span class="lc">  { <span class="v">"key"</span>: <span class="s">"cmd+k"</span>,        <span class="v">"command"</span>: <span class="s">"commandPalette.open"</span> },</span></div>
+              <div class="ln"><span class="lc">  { <span class="v">"key"</span>: <span class="s">"cmd+p"</span>,        <span class="v">"command"</span>: <span class="s">"quickOpen.files"</span> },</span></div>
+              <div class="ln"><span class="lc">  { <span class="v">"key"</span>: <span class="s">"cmd+shift+p"</span>,  <span class="v">"command"</span>: <span class="s">"commandPalette.open"</span> },</span></div>
+              <div class="ln"><span class="lc">  { <span class="v">"key"</span>: <span class="s">"cmd+b"</span>,        <span class="v">"command"</span>: <span class="s">"sidebar.toggle"</span> },</span></div>
+              <div class="ln"><span class="lc">  { <span class="v">"key"</span>: <span class="s">"cmd+shift+v"</span>,  <span class="v">"command"</span>: <span class="s">"markdown.togglePreview"</span> },</span></div>
+              <div class="ln"><span class="lc">  { <span class="v">"key"</span>: <span class="s">"]"</span>,            <span class="v">"command"</span>: <span class="s">"tabs.next"</span> },</span></div>
+              <div class="ln"><span class="lc">  { <span class="v">"key"</span>: <span class="s">"["</span>,            <span class="v">"command"</span>: <span class="s">"tabs.previous"</span> },</span></div>
+              <div class="ln"><span class="lc">  { <span class="v">"key"</span>: <span class="s">"escape"</span>,       <span class="v">"command"</span>: <span class="s">"close palette / panel / zen"</span> }</span></div>
+              <div class="ln"><span class="lc">]</span></div>
+            </div>
+          </section>
+
+          <!-- Empty editor watermark (all tabs closed) -->
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="watermark">
+              <p><span>Show all commands</span><kbd><span class="kbd-mod">⌘</span>K</kbd></p>
+              <p><span>Go to file</span><kbd><span class="kbd-mod">⌘</span>P</kbd></p>
+              <p><span>Reopen README</span><kbd>explorer → README.md</kbd></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ TERMINAL PANEL ============ -->
+        <div class="panel" id="panel" hidden>
+          <div class="panel-head">
+            <span class="panel-tab">TERMINAL</span>
+            <button class="icon-btn" id="panelClose" aria-label="Close terminal">✕</button>
+          </div>
+          <div class="panel-body" id="panelBody" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STATUS BAR ============ -->
+    <footer class="statusbar">
+      <div class="sb-group">
+        <button class="sb-item sb-accent" id="sbHire" title="Currently open to internships">⚡ open to internships</button>
+        <button class="sb-item" id="sbBranch" title="Everything committed. Allegedly.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="8" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 8.5v7M17 10.5c0 4-7.5 2.5-9.4 5.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          main
+        </button>
+        <button class="sb-item" id="sbProblems" title="Problems">✕ 0 ⚠ 0</button>
+      </div>
+      <div class="sb-group sb-group--right">
+        <button class="sb-item" id="sbLine">Ln 1, Col 1</button>
+        <span class="sb-item sb-static" id="sbLang">Markdown</span>
+        <span class="sb-item sb-static sb-utf">UTF-8</span>
+        <button class="sb-item" id="sbTheme" title="Change color theme">Dark+ (Portfolio)</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============ COMMAND PALETTE ============ -->
+  <div class="palette-backdrop" id="paletteBackdrop" hidden>
+    <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <input type="text" id="paletteInput" class="palette-input" placeholder="Type a file name or command…  (try: theme, zen, resume)" autocomplete="off" spellcheck="false" />
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- Zen mode exit -->
+  <button class="zen-exit" id="zenExit" hidden aria-label="Exit zen mode — back to the editor">✕ exit zen</button>
+
+  <!-- Toasts -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <noscript>
+    <style>.titlebar,.activitybar,.tabbar,.crumbs,.statusbar,.sidebar .side-head{display:none!important}</style>
+    <p style="padding:12px 24px;font-family:monospace">JavaScript is off — here's the whole portfolio as one page. The fancy editor version awaits if you enable it.</p>
+  </noscript>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dimitris Gkrezios — computer &amp; electrical engineering student &amp; developer. Portfolio, projects, and CV." />
+  <title>Dimitris Gkrezios — Developer &amp; Engineering Student</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>" />
+</head>
+<body>
+  <!-- Animated background glow -->
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#hero" class="nav__logo">DG<span>.</span></a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="#about" class="nav__link">About</a>
+        <a href="#projects" class="nav__link">Projects</a>
+        <a href="#skills" class="nav__link">Skills</a>
+        <a href="#education" class="nav__link">Education</a>
+        <a href="#contact" class="nav__link">Contact</a>
+        <a href="../index.html" class="nav__link nav__link--ide" title="The interactive version of this site — works like a code editor">&lt;/&gt; Editor view</a>
+        <a href="../assets/resume.pdf" class="btn btn--small" download>Resume ↓</a>
+      </nav>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <p class="hero__eyebrow reveal">👋 Hi, my name is</p>
+        <h1 class="hero__title reveal">Dimitris Gkrezios.</h1>
+        <h2 class="hero__subtitle reveal">I build things that work.</h2>
+        <p class="hero__desc reveal">
+          I'm a computer &amp; electrical engineering student at the International
+          Hellenic University, building full-stack web apps and developer tools —
+          mostly in JavaScript and Node. I like figuring out how things work and
+          shipping projects end to end.
+        </p>
+        <div class="hero__cta reveal">
+          <a href="#projects" class="btn">View my work</a>
+          <a href="#contact" class="btn btn--ghost">Get in touch</a>
+        </div>
+
+        <div class="hero__socials reveal">
+          <a href="https://github.com/DGc0des" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+          <a href="https://www.linkedin.com/in/dimitris-gkrezios-16077030a/" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+          <a href="mailto:dgkrezios@gmail.com" aria-label="Email">Email</a>
+        </div>
+      </div>
+      <a href="#about" class="hero__scroll" aria-label="Scroll down">↓</a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="section__num">01.</span> About Me</h2>
+        <div class="about">
+          <div class="about__text">
+            <p class="reveal">
+              Hi! I'm Dimitris, a computer &amp; electrical engineering student at the
+              International Hellenic University (IHU). I got into software through
+              plain curiosity about how things work — and that turned into a habit
+              of building.
+            </p>
+            <p class="reveal">
+              Most of my spare time goes into side projects: REST backends in Node,
+              a full-stack food-delivery app, and the occasional tool I wished
+              existed — like an offline, air-gapped search add-in for Excel. I care
+              about clean code, understanding the whole stack, and actually
+              finishing things.
+            </p>
+            <p class="reveal">A few technologies I've been working with recently:</p>
+            <ul class="about__list reveal">
+              <li>JavaScript (ES6+)</li>
+              <li>TypeScript</li>
+              <li>Node.js / Express</li>
+              <li>MongoDB</li>
+              <li>Java</li>
+              <li>Python</li>
+            </ul>
+          </div>
+          <div class="about__photo reveal">
+            <div class="about__photo-frame">
+              <!-- TODO: replace with your real photo -->
+              <img src="https://placehold.co/400x400/1a1f2e/64ffda?text=Your+Photo" alt="Dimitris Gkrezios" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="section__num">02.</span> Things I've Built</h2>
+        <div class="projects">
+          <article class="project reveal">
+            <div class="project__top">
+              <span class="project__icon">🔎</span>
+              <div class="project__links">
+                <a href="https://github.com/DGc0des/Advanced_Excel_Search" target="_blank" rel="noopener" aria-label="Advanced Excel Search repo">↗</a>
+              </div>
+            </div>
+            <h3 class="project__title">Advanced Excel Search</h3>
+            <p class="project__desc">
+              An offline Excel add-in for power-search across a sheet: combine
+              conditions with AND/OR/NOT and nested groups, and match on value,
+              format, type, regex or ranges. Streams through 100k+ rows without
+              freezing — and runs fully air-gapped, so the data never leaves the
+              machine.
+            </p>
+            <ul class="project__tech">
+              <li>JavaScript</li><li>Office.js</li><li>Node.js</li>
+            </ul>
+          </article>
+
+          <article class="project reveal">
+            <div class="project__top">
+              <span class="project__icon">🎟️</span>
+              <div class="project__links">
+                <a href="https://github.com/DGc0des/getAticket" target="_blank" rel="noopener" aria-label="getAticket repo">↗</a>
+              </div>
+            </div>
+            <h3 class="project__title">getAticket</h3>
+            <p class="project__desc">
+              A REST backend for an event-ticketing app — create, browse and buy
+              tickets. Built with Node.js and MongoDB, with real data models and
+              routes. Made as my backend certification project.
+            </p>
+            <ul class="project__tech">
+              <li>Node.js</li><li>Express</li><li>MongoDB</li>
+            </ul>
+          </article>
+
+          <article class="project reveal">
+            <div class="project__top">
+              <span class="project__icon">🥗</span>
+              <div class="project__links">
+                <a href="https://github.com/DGc0des/Freshy_BackEnd" target="_blank" rel="noopener" aria-label="Freshy backend repo">↗</a>
+              </div>
+            </div>
+            <h3 class="project__title">Freshy</h3>
+            <p class="project__desc">
+              A healthy food-delivery concept with a twist: you order a meal and
+              get the ingredients to cook it yourself — zero waste, plus weekly
+              meal-prep. A full-stack side project (Node backend + a TypeScript
+              frontend). Still a work in progress.
+            </p>
+            <ul class="project__tech">
+              <li>Node.js</li><li>JavaScript</li><li>TypeScript</li>
+            </ul>
+          </article>
+
+          <article class="project reveal">
+            <div class="project__top">
+              <span class="project__icon">🧾</span>
+              <div class="project__links">
+                <a href="https://github.com/DGc0des/TameioJoin" target="_blank" rel="noopener" aria-label="TameioJoin repo">↗</a>
+              </div>
+            </div>
+            <h3 class="project__title">Cash Register Reconciliation</h3>
+            <p class="project__desc">
+              A web app I built for Join Juice Bars, where I work as a shift
+              manager. It streamlines the end-of-day cash-register close-out —
+              guiding staff through each step and automating the money-counting
+              math to cut time and errors. In active daily use by the whole team.
+            </p>
+            <ul class="project__tech">
+              <li>JavaScript</li><li>HTML</li><li>CSS</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="projects__more reveal">
+          More on GitHub — a TypeScript quiz app, a Java calculator, my first PHP
+          page, and more →
+          <a href="https://github.com/DGc0des" target="_blank" rel="noopener">github.com/DGc0des</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="section__num">03.</span> Skills &amp; Tools</h2>
+        <div class="skills">
+          <div class="skill-card reveal">
+            <h3>Core stack</h3>
+            <ul>
+              <li>JavaScript (ES6+)</li>
+              <li>Node.js / Express</li>
+              <li>MongoDB</li>
+              <li>REST APIs</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Also code in</h3>
+            <ul>
+              <li>TypeScript</li>
+              <li>Python</li>
+              <li>Java</li>
+              <li>PHP</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Web &amp; Tools</h3>
+            <ul>
+              <li>HTML5 &amp; CSS3</li>
+              <li>Office.js add-ins</li>
+              <li>Git &amp; GitHub</li>
+              <li>npm</li>
+              <li>Postman</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Currently learning</h3>
+            <ul>
+              <li>React</li>
+              <li>SQL / databases</li>
+              <li>Automated testing</li>
+              <li>System design</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section" id="education">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="section__num">04.</span> Education</h2>
+        <div class="edu">
+          <div class="edu__item reveal">
+            <div class="edu__marker"><span class="edu__dot"></span></div>
+            <div class="edu__body">
+              <h3 class="edu__degree">Computer &amp; Electrical Engineering <span class="edu__at">@ International Hellenic University</span></h3>
+              <p class="edu__date">Undergraduate · in progress</p>
+              <p class="edu__place">International Hellenic University (IHU) · Greece</p>
+              <ul class="edu__points">
+                <li>Studying across computer science and electrical engineering — software, systems, and the hardware underneath.</li>
+                <li>Building real projects alongside coursework to put what I learn into practice.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="edu__subhead reveal">Relevant areas</h3>
+        <ul class="edu__chips reveal">
+          <li>Data Structures</li>
+          <li>Algorithms</li>
+          <li>Databases</li>
+          <li>Operating Systems</li>
+          <li>Computer Networks</li>
+          <li>Electronics</li>
+          <li>Web Development</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section--contact" id="contact">
+      <div class="container contact">
+        <p class="contact__eyebrow reveal"><span class="section__num">05.</span> What's Next?</p>
+        <h2 class="contact__title reveal">Get In Touch</h2>
+        <p class="contact__text reveal">
+          I'm currently looking for internships and junior roles — and always happy
+          to talk about a project or just say hi. My inbox is always open, and I'll
+          do my best to get back to you.
+        </p>
+        <a href="mailto:dgkrezios@gmail.com" class="btn btn--large reveal">Say Hello</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__socials">
+        <a href="https://github.com/DGc0des" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/dimitris-gkrezios-16077030a/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:dgkrezios@gmail.com">Email</a>
+      </div>
+      <p class="footer__credit">Designed &amp; built by Dimitris Gkrezios · <span id="year"></span> · <a href="../index.html">try the editor version</a></p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
