@@ -741,22 +741,9 @@ html:not(.js) .file::before {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr 215px;
+  grid-template-columns: 1fr;
   gap: 36px;
   align-items: start;
-}
-.avatar { text-align: center; }
-.avatar img {
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  width: 100%;
-  height: auto;
-}
-.avatar figcaption {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--fg-dim);
-  margin-top: 8px;
 }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1150,8 +1137,6 @@ body.zen .file { border-bottom: 1px solid var(--border); }
   #sbProblems, #sbLine, .sb-utf { display: none; }
 
   .md { padding: 30px 22px 80px; }
-  .hero-grid { grid-template-columns: 1fr; }
-  .avatar { max-width: 200px; }
 
   .code { font-size: 12px; }
   .ln::before { width: 36px; padding-right: 12px; }

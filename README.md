@@ -16,8 +16,6 @@ web_cv/
 ├── index.html        # everything: chrome + all "files" (sections)
 ├── css/style.css     # 4 editor themes, workbench layout, print styles
 ├── js/main.js        # tabs, palette, themes, terminal, easter eggs
-├── assets/
-│   └── resume.pdf    # (add your own) — linked from tree + palette
 └── classic/          # the regular-website version, for visitors who
                       # don't want an IDE (linked both ways)
 ```
@@ -55,17 +53,11 @@ Open `index.html` directly, or serve it:
 python3 -m http.server 8000     # then visit http://localhost:8000
 ```
 
-## ✏️ Still to add
+## ✏️ Notes
 
-The written content now reflects the real profile — student at IHU, the
-Advanced Excel Search / getAticket / Freshy projects, and the actual stack
-(JavaScript, TypeScript, Node, MongoDB, Java, PHP, Python). Two visual
-placeholders remain; update both `index.html` **and** `classic/index.html`:
-
-| What | Where |
-|------|-------|
-| Photo | `#f-readme` (IDE) / `.about__photo` (classic) — swap the `placehold.co` img for `assets/me.jpg` |
-| Resume | drop your PDF at `assets/resume.pdf` |
+All content is real — student at IHU, the Advanced Excel Search / getAticket /
+Freshy / Cash Register Reconciliation projects, and the actual stack. The site
+is intentionally **photo-free** and has **no résumé download** (no `assets/`).
 
 Optional: add exact university dates / expected graduation in `#f-edu`
 (IDE) and the `#education` section (classic) if you want them shown.

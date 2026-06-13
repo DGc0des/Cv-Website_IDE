@@ -240,7 +240,7 @@ img { max-width: 100%; display: block; }
 /* ============================================================
    ABOUT
    ============================================================ */
-.about { display: grid; grid-template-columns: 3fr 2fr; gap: 56px; align-items: start; }
+.about { max-width: 720px; }
 .about__text p { margin-bottom: 16px; }
 .about__list {
   display: grid;
@@ -252,30 +252,6 @@ img { max-width: 100%; display: block; }
 }
 .about__list li { position: relative; padding-left: 22px; }
 .about__list li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
-
-.about__photo-frame {
-  position: relative;
-  border-radius: var(--radius);
-  overflow: hidden;
-  max-width: 320px;
-}
-.about__photo-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--accent);
-  border-radius: var(--radius);
-  transform: translate(16px, 16px);
-  z-index: -1;
-  transition: transform 0.3s var(--ease);
-}
-.about__photo-frame img {
-  border-radius: var(--radius);
-  filter: grayscale(20%) contrast(1.05);
-  transition: filter 0.3s var(--ease), transform 0.3s var(--ease);
-}
-.about__photo-frame:hover img { filter: none; transform: translate(-4px, -4px); }
-.about__photo-frame:hover::after { transform: translate(10px, 10px); }
 
 /* ============================================================
    EDUCATION
@@ -401,12 +377,6 @@ img { max-width: 100%; display: block; }
 /* ============================================================
    RESPONSIVE
    ============================================================ */
-@media (max-width: 860px) {
-  .about { grid-template-columns: 1fr; }
-  .about__photo { order: -1; }
-  .about__photo-frame { max-width: 260px; margin: 0 auto 20px; }
-}
-
 @media (max-width: 720px) {
   .nav__links {
     position: fixed;

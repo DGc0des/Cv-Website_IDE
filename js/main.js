@@ -369,17 +369,6 @@
         run: runContact
       },
       {
-        section: 'commands', label: 'Go: Download Résumé (resume.pdf)', hint: 'PDF', icon: '⤓',
-        keywords: 'go resume cv download pdf',
-        run: function () {
-          var a = document.createElement('a');
-          a.href = 'assets/resume.pdf';
-          a.download = '';
-          document.body.appendChild(a); a.click(); a.remove();
-          toast('Fetching <strong>resume.pdf</strong>… (if nothing happens, the PDF isn\'t uploaded yet)');
-        }
-      },
-      {
         section: 'commands', label: 'Go: Open GitHub ↗', hint: 'DGc0des', icon: '↗',
         keywords: 'go github code repos',
         run: function () { window.open('https://github.com/DGc0des', '_blank', 'noopener'); }
@@ -512,7 +501,7 @@
     if (!palette.filtered.length) {
       var empty = document.createElement('li');
       empty.className = 'pi-empty';
-      empty.textContent = 'No matching files or commands. (Try "theme", "zen" or "resume".)';
+      empty.textContent = 'No matching files or commands. (Try "theme", "zen" or "projects".)';
       els.paletteList.appendChild(empty);
       return;
     }

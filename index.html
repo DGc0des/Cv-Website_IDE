@@ -98,12 +98,6 @@
             <li role="none"><button role="treeitem" class="ti" data-open="skills.json"><span class="fic fic-json">{}</span>skills.json</button></li>
             <li role="none"><button role="treeitem" class="ti" data-open="education.md"><span class="fic fic-md">M↓</span>education.md</button></li>
             <li role="none"><button role="treeitem" class="ti" data-open="contact.sh"><span class="fic fic-sh">$_</span>contact.sh</button></li>
-            <li role="none" class="folder">
-              <button role="treeitem" class="ti ti-folder" data-folder aria-expanded="true"><span class="chev"></span>assets</button>
-              <ul role="group">
-                <li role="none"><a role="treeitem" class="ti" href="assets/resume.pdf" download><span class="fic fic-pdf">⤓</span>resume.pdf</a></li>
-              </ul>
-            </li>
             <li role="none"><button role="treeitem" class="ti ti-dim" data-open=".env"><span class="fic fic-env">⚙</span>.env</button></li>
           </ul>
         </div>
@@ -156,11 +150,6 @@
                       actually finishing things. <em>(This site is one of them. Click around.)</em>
                     </p>
                   </div>
-                  <!-- TODO: replace with your real photo, e.g. assets/me.jpg -->
-                  <figure class="avatar">
-                    <img src="https://placehold.co/360x360/1e1e1e/4ec9b0?text=your_photo.jpg" alt="Portrait of Dimitris Gkrezios" width="360" height="360" loading="lazy" />
-                    <figcaption>me.jpg</figcaption>
-                  </figure>
                 </div>
 
                 <h2>Recently working with</h2>
@@ -172,7 +161,6 @@
                 <div class="cta-row">
                   <button class="btn btn--primary" data-open="projects.md">open projects.md →</button>
                   <button class="btn" data-open="contact.sh">get in touch</button>
-                  <a class="btn" href="assets/resume.pdf" download>⤓ resume.pdf</a>
                 </div>
 
                 <p class="md-links">
@@ -501,7 +489,7 @@
   <!-- ============ COMMAND PALETTE ============ -->
   <div class="palette-backdrop" id="paletteBackdrop" hidden>
     <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
-      <input type="text" id="paletteInput" class="palette-input" placeholder="Type a file name or command…  (try: theme, zen, resume)" autocomplete="off" spellcheck="false" />
+      <input type="text" id="paletteInput" class="palette-input" placeholder="Type a file name or command…  (try: theme, zen, projects)" autocomplete="off" spellcheck="false" />
       <ul class="palette-list" id="paletteList" role="listbox"></ul>
     </div>
   </div>
